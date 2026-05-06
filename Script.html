@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Script Routing Example</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 40px;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+    }
+
+    #dialogBox {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 5px;
+      background: #eef;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Client Routing Script</h2>
+
+    <p>Did the client receive the product?</p>
+
+    <button onclick="clientAnswer('yes')">Yes</button>
+    <button onclick="clientAnswer('no')">No</button>
+
+    <div id="dialogBox"></div>
+  </div>
+
+  <script>
+    function clientAnswer(answer) {
+      const dialogBox = document.getElementById("dialogBox");
+
+      dialogBox.style.display = "block";
+
+      if (answer === "yes") {
+        dialogBox.innerHTML = `
+          <h3>Response Script</h3>
+          <p>
+            Great! Since you received the product,
+            can you confirm if everything arrived correctly?
+          </p>
+        `;
+      } else {
+        dialogBox.innerHTML = `
+          <h3>Response Script</h3>
+          <p>
+            I'm sorry to hear that.
+            Let me transfer you to the shipping support team
+            so we can help resolve this issue.
+          </p>
+        `;
+      }
+    }
+  </script>
+
+</body>
+</html>
